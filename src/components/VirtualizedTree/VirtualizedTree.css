@@ -1,0 +1,234 @@
+/* VirtualizedTree Component Styles */
+
+.virtualized-tree {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+}
+
+.tree-container {
+  position: relative;
+  padding: var(--spacing-4);
+  min-height: 100%;
+}
+
+.tree-empty {
+  padding: var(--spacing-8);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+/* TreeNode Styles */
+.tree-node {
+  position: relative;
+  margin-bottom: var(--spacing-1);
+}
+
+.tree-node-content {
+  display: flex;
+  align-items: center;
+  min-height: var(--tree-node-height);
+  padding: var(--tree-node-padding-y) var(--tree-node-padding-x);
+  margin: var(--spacing-1) 0;
+  cursor: pointer;
+  border-radius: var(--border-radius-sm);
+  transition: background-color var(--transition-fast);
+  position: relative;
+  z-index: 1;
+}
+
+.tree-node-content:hover {
+  background-color: var(--color-background-hover);
+}
+
+.tree-node-content.selected {
+  background-color: var(--color-background-active);
+  border-left: var(--border-width-thick) solid var(--color-primary);
+  padding-left: calc(var(--tree-node-padding-x) - var(--border-width-thick));
+}
+
+.tree-node-main {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--spacing-2);
+}
+
+.tree-node-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.tree-node-toggle:hover {
+  color: var(--color-text-primary);
+}
+
+.tree-node-toggle:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--border-radius-sm);
+}
+
+.tree-node-spacer {
+  width: var(--icon-size-md);
+  flex-shrink: 0;
+}
+
+.tree-node-icon {
+  font-size: var(--tree-expand-icon-size);
+  line-height: 1;
+  display: inline-block;
+  transition: transform var(--transition-fast);
+  width: var(--tree-expand-icon-size);
+  height: var(--tree-expand-icon-size);
+  text-align: center;
+}
+
+.tree-node-content.expanded .tree-node-icon {
+  transform: rotate(0deg);
+}
+
+.tree-node-label {
+  flex: 1;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+  word-break: break-word;
+}
+
+.tree-node-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-1) var(--spacing-2);
+  background-color: var(--color-badge-bg);
+  color: var(--color-badge-text);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.tree-node-children {
+  position: relative;
+  margin-left: var(--tree-indent);
+  border-left: var(--tree-connector-width) solid var(--tree-connector-color);
+  padding-left: var(--spacing-4);
+  margin-top: var(--spacing-2);
+}
+
+.tree-node-children-list {
+  position: relative;
+}
+
+/* Pagination Styles */
+.node-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-2) var(--spacing-4);
+  margin: var(--spacing-2) 0;
+  background-color: var(--color-background-secondary);
+  border-radius: var(--border-radius-sm);
+  gap: var(--spacing-4);
+}
+
+.node-pagination-info {
+  flex: 1;
+}
+
+.pagination-text {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.pagination-loading {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  margin-left: var(--spacing-2);
+  font-style: italic;
+}
+
+.node-pagination-controls {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.pagination-button {
+  padding: var(--spacing-1) var(--spacing-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-width: var(--pagination-button-width);
+  height: var(--pagination-height);
+}
+
+.pagination-button:hover:not(:disabled) {
+  background-color: var(--color-background-hover);
+  border-color: var(--color-border-dark);
+}
+
+.pagination-button:active:not(:disabled) {
+  background-color: var(--color-background-active);
+}
+
+.pagination-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  color: var(--color-text-disabled);
+}
+
+.pagination-button:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Connector Lines */
+.connector-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.connector-lines line {
+  stroke: var(--tree-connector-color);
+  stroke-width: var(--tree-connector-width);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .node-pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .node-pagination-controls {
+    justify-content: center;
+  }
+}
+
